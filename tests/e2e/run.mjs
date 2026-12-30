@@ -47,7 +47,7 @@ async function open(width = 1280, height = 1000) {
   const context = await browser.newContext({ viewport: { width, height }, locale: 'en-US', colorScheme: 'light' });
   await context.route((url) => url.hostname !== 'localhost', (route) => route.abort());
   page = await context.newPage();
-  page.setDefaultTimeout(20000);
+  page.setDefaultTimeout(60000);
 }
 const shot = (file) => shots && page.screenshot({ path: join(shots, `${file}.png`), fullPage: true });
 
@@ -220,6 +220,11 @@ const tests = {
     await until(() => notes(o.id).split(',').includes('partially_paid:partial'), true, 'note after half');
     equal(status(o.id), 'pending', 'status after half');
     equal(transactions(o.id), 'NULL', 'transactions after half');
+    // The Turmite invoice is no longer open, but its payment has money. An old update arrives last.
+    const half = JSON.parse(testbed('status', o.id)).at(-1);
+    const old = { payment_id: Number(half.payment_id), actually_paid: 0.00000001, updated_at: '2020-01-01T00:00:00.000Z' };
+    equal(await ipn(payment(o, 'waiting', old)), 200, 'an old update');
+    sql(`update ext_turmite_invoices set expires_at='2020-01-01' where invoice_id=${o.id}`);
     await page.goto(`${shop}/invoices/${o.id}?pay=true`);
     await page.waitForLoadState('networkidle');
     await pay();

@@ -21,7 +21,7 @@ case ${1:-} in
 up)
 	"$0" down
 	docker run -d --label fleet=1 --name "$NAME-db" --network host --tmpfs /var/lib/mysql -e MARIADB_ROOT_PASSWORD=shop \
-		-e MARIADB_DATABASE=paymenter mariadb:11 --port=$((PORT + 1)) --bind-address=127.0.0.1 --innodb-flush-log-at-trx-commit=0 >/dev/null
+		-e MARIADB_DATABASE=paymenter mariadb:11.4 --port=$((PORT + 1)) --bind-address=127.0.0.1 --innodb-flush-log-at-trx-commit=0 >/dev/null
 	docker run -d --label fleet=1 --name "$NAME-redis" --network host redis:8-alpine --port $((PORT + 2)) --bind 127.0.0.1 --save '' >/dev/null
 	docker run -d --label fleet=1 --name "$NAME" --network host -e APP_ENV=production -e APP_KEY=base64:MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE= \
 		-e DB_CONNECTION=mariadb -e DB_HOST=127.0.0.1 -e DB_PORT=$((PORT + 1)) -e DB_DATABASE=paymenter -e DB_USERNAME=root -e DB_PASSWORD=shop \

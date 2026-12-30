@@ -31,7 +31,8 @@ class TurmiteInvoice extends Model
      */
     public function takesMoney(): bool
     {
-        $payments = TurmitePayment::where('invoice_id', $this->invoice_id)->where('turmite_invoice_id', $this->turmite_id)->orderBy('id')->get();
+        // IPNs can arrive in the wrong order, so the update time decides which status of a payment is the last one.
+        $payments = TurmitePayment::where('invoice_id', $this->invoice_id)->where('turmite_invoice_id', $this->turmite_id)->orderBy('payment_updated_at')->get();
         if ($payments->whereIn('status', ['finished', 'refunded'])->isNotEmpty()) {
             return false;
         }
