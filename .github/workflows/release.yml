@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag must match the extension version
+        run: |
+          version=$(sed -n "s/^    version: '\(.*\)',/\1/p" Turmite/Turmite.php)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "The extension has version $version, the tag is $GITHUB_REF_NAME." >&2; exit 1; }
+      - run: ./build.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/turmite.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

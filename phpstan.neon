@@ -1,0 +1,11 @@
+# Run it in the folder of a Paymenter with its dev packages: tests/lint.sh
+includes:
+    - vendor/larastan/larastan/extension.neon
+parameters:
+    level: 6
+    paths:
+        - extensions/Gateways/Turmite
+    ignoreErrors:
+        # The signatures of these methods come from Paymenter, which gives no value types.
+        - identifier: missingType.iterableValue
+          path: extensions/Gateways/Turmite/Turmite.php
