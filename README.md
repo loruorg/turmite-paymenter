@@ -13,7 +13,7 @@ The extension holds no keys and no funds. It sends requests only to your Turmite
 
 ## Install
 
-1. Download `turmite.zip` from the [latest release](https://github.com/loruorg/turmite-paymenter/releases).
+1. Download `turmite.zip` from the [latest release](https://github.com/turmitehq/turmite-paymenter/releases).
 2. In the admin area, open Extensions > Available Extensions > Ready to Install / Upload, click Upload Extension and select the zip.
 3. Open Gateways, click New gateway and select Turmite.
 4. Fill in the settings and save.
@@ -54,4 +54,4 @@ Connect Paymenter to a Turmite server with `TURMITE_MODE=testnet` and pay an inv
 
 ## License
 
-[MIT](LICENSE). The source of the server is in [loruorg/turmite](https://github.com/loruorg/turmite).
+[MIT](LICENSE). The source of the server is in [turmitehq/turmite](https://github.com/turmitehq/turmite).
